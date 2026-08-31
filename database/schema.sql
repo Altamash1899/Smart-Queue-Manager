@@ -83,17 +83,6 @@ CREATE TABLE slot_occupancy (
     FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE SET NULL
 );
 
-CREATE TABLE notifications (
-    id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    user_id BIGINT NOT NULL,
-    token_id BIGINT NULL,
-    message VARCHAR(500) NOT NULL,
-    is_read BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (token_id) REFERENCES tokens(id) ON DELETE SET NULL
-);
-
 -- Seed services
 INSERT INTO services (service_name, description, token_prefix, active, avg_service_minutes) VALUES
 ('General Enquiry', 'General information and enquiries', 'A', TRUE, 5),

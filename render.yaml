@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: smart-queue-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: backend/Dockerfile
+    plan: free
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_URL
+        value: ""
+      - key: DB_USERNAME
+        value: ""
+      - key: DB_PASSWORD
+        value: ""
+      - key: DB_DRIVER
+        value: ""
+      - key: DB_DIALECT
+        value: ""
+      - key: DDL_AUTO
+        value: ""
+
+  - type: web
+    name: smart-queue-frontend
+    runtime: node
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_BASE_URL
+        sync: false
