@@ -69,11 +69,11 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        // Allow localhost (dev) + Render frontend. Add your Render frontend URL after first deploy.
-        config.setAllowedOrigins(List.of(
+        // Allow localhost (dev) + any Render frontend (*.onrender.com)
+        config.setAllowedOriginPatterns(List.of(
                 "http://localhost:5173",
                 "http://localhost:3000",
-                "https://smart-queue-frontend.onrender.com"
+                "https://*.onrender.com"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
