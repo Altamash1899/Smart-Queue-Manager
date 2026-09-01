@@ -11,5 +11,6 @@ FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/smart-queue-manager-1.0.0.jar app.jar
 EXPOSE 8080
-ENV JAVA_TOOL_OPTIONS="-Xmx350m -Xss256k -XX:+UseContainerSupport"
+ENV TZ=Asia/Kolkata
+ENV JAVA_TOOL_OPTIONS="-Xmx350m -Xss256k -XX:+UseContainerSupport -Duser.timezone=Asia/Kolkata"
 ENTRYPOINT ["sh", "-c", "java $JAVA_TOOL_OPTIONS -jar /app/app.jar"]
