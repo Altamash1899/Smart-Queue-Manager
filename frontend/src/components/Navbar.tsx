@@ -70,8 +70,15 @@ export function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-display text-xl text-charcoal dark:text-[#e8e4de] tracking-tight hover:text-terracotta transition-colors"
+            className="inline-flex items-center gap-2.5 font-display text-xl text-charcoal dark:text-[#e8e4de] tracking-tight hover:text-terracotta transition-colors"
           >
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-terracotta text-warm-white shadow-[0_2px_8px_rgba(196,93,62,0.25)]" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="13.5" width="11" height="5.5" rx="1.8" fill="currentColor" opacity="0.92"/>
+                <rect x="5" y="9.5" width="11" height="5.5" rx="1.8" fill="currentColor"/>
+                <path d="M8.2 7.2 L11 10.2 L15.8 5.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </span>
             Smart Queue
           </Link>
 

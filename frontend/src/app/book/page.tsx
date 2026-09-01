@@ -13,6 +13,7 @@ import { serviceAPI, bookingAPI, type Service, type DayAvailability, type SlotIn
 import { CalendarMonth } from "@/components/booking/CalendarMonth";
 import { SlotGrid } from "@/components/booking/SlotGrid";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
+import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
 
 const TicketScene = dynamic(
@@ -597,6 +598,9 @@ function BookingSuccess({ onBookAnother }: { onBookAnother: () => void }) {
     endTime: string;
   } | null>(null);
 
+  const { user } = useAuth();
+  const accountLabel = user?.name ?? null;
+
   useEffect(() => {
     const stored = localStorage.getItem("lastBooking");
     if (stored) {
@@ -625,6 +629,14 @@ function BookingSuccess({ onBookAnother }: { onBookAnother: () => void }) {
             <p className="text-sm font-medium tracking-widest uppercase text-sage-dark mb-3">
               Booking confirmed
             </p>
+            {accountLabel && (
+              <p className="inline-flex items-center justify-center gap-2 mx-auto mb-3 px-3 py-1.5 rounded-full bg-warm-gray dark:bg-[#2a2622] border border-warm-gray-dark dark:border-[#3a3632] text-sm text-charcoal dark:text-[#e8e4de]">
+                <span className="h-6 w-6 inline-flex items-center justify-center rounded-full bg-terracotta text-white text-xs font-semibold" aria-hidden="true">
+                  {accountLabel.trim().charAt(0).toUpperCase()}
+                </span>
+                Booked by <span className="font-semibold">{accountLabel}</span>
+              </p>
+            )}
             <p className="font-display text-4xl text-charcoal dark:text-[#e8e4de] mb-1">{booking.serviceName}</p>
             <p className="text-charcoal-light dark:text-[#b0a99f] mb-1">
               {new Date(booking.date).toLocaleDateString("en-US", {
